@@ -18,8 +18,8 @@ def find_root(start: Path | None = None) -> Path:
         if (folder / "src").is_dir() and (folder / "data").is_dir():
             return folder
     raise FileNotFoundError(
-        f"Não encontrei a raiz do repositório a partir de {start}. "
-        "Abre o notebook dentro da pasta do repositório."
+        f"Could not find the repository root from {start}. "
+        "Open the notebook inside the repository folder."
     )
 
 

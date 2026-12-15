@@ -1,61 +1,63 @@
-# Lição 02 · Machine Learning: fundamentos
+# Lesson 02 · Machine Learning: fundamentals
 
-**Dos dados à decisão: CRISP-DM, aprendizagem supervisionada e não supervisionada, redes neuronais e reinforcement learning.** Faz parte de [The AI Learning Hub](https://github.com/the-ai-learning-hub).
+**From data to decisions: CRISP-DM, data preparation, supervised learning, unsupervised learning and reinforcement learning, i.e. classical machine learning.** Part of [The AI Learning Hub](https://github.com/the-ai-learning-hub).
 
-📖 **[Abrir os slides da Lição 02](https://the-ai-learning-hub.github.io/02-machine-learning-fundamentals/)** · usa ← → para mudar de slide, `F` para ecrã inteiro e `N` para as notas do orador.
+📖 **[Open the Lesson 02 slides](https://the-ai-learning-hub.github.io/02-machine-learning-fundamentals/)** · use ← → to change slides, `F` for full screen and `N` for the speaker notes.
 
-Esta lição mostra o que é Machine Learning, como se organiza um projeto real com **CRISP-DM** e como funcionam as quatro famílias de algoritmos. Tem duas partes: os **slides** explicam cada ideia com um exemplo visual e sete demonstrações interativas, e **cinco notebooks** permitem correr o código, discutir os resultados e praticar com exercícios com solução escondida.
+This lesson explains what Machine Learning is, how a real project is organised with **CRISP-DM** and how the main families of algorithms work, always with **structured data (tables)**. It has two parts. The **slides** explain each idea with simple visual examples and interactive demos. The **five notebooks** let you run the code, discuss the results and practise with exercises whose solutions are hidden until you open them.
 
-**Pré-requisitos:** [Lição 01 · Python: primeiros passos](https://github.com/the-ai-learning-hub/01-python-as-ai-first-steps) (pandas e gráficos). Não precisas de saber matemática avançada: as fórmulas aparecem sempre com números.
+**Prerequisites:** [Lesson 01 · Python: first steps](https://github.com/the-ai-learning-hub/01-python-as-ai-first-steps) (pandas and charts). You don't need advanced maths: every formula is shown with real numbers.
 
 ---
 
-## O percurso
+## The route
 
 ```mermaid
 flowchart LR
-    A["CRISP-DM<br/>o método"] --> B["01 · Casas<br/>regressão"]
-    B --> C["02 · Titanic<br/>classificação"]
-    C --> D["03 · Sem labels<br/>clustering e PCA"]
-    D --> E["04 · Redes neuronais<br/>NumPy, PyTorch, GPU"]
-    E --> F["05 · RL<br/>Q-learning"]
+    A["CRISP-DM<br/>the method"] --> B["01 · Houses<br/>regression"]
+    B --> C["02 · Titanic<br/>classification"]
+    C --> D["03 · Penguins<br/>clustering and PCA"]
+    D --> E["04 · Gridworld<br/>Q-learning and imitation"]
+    E --> F["05 · Dino<br/>Q-learning and neuroevolution"]
 ```
 
-| # | Notebook | A pergunta | Slides | Abrir | Tempo |
+| # | Notebook | The question | Slides | Open | Time |
 |---|---|---|---|---|---|
-| 01 | [CRISP-DM: preços de casas](01_supervised_learning/notebooks/01_CRISP-DM_House_Prices.ipynb) | Que fatores mais pesam no preço de uma casa? | [#supervisionada](https://the-ai-learning-hub.github.io/02-machine-learning-fundamentals/#supervisionada) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/the-ai-learning-hub/02-machine-learning-fundamentals/blob/main/01_supervised_learning/notebooks/01_CRISP-DM_House_Prices.ipynb) | 45 min |
-| 02 | [CRISP-DM: sobreviventes do Titanic](01_supervised_learning/notebooks/02_CRISP-DM_Titanic_Survival.ipynb) | Que tipo de pessoa sobrevive? | [#metricas](https://the-ai-learning-hub.github.io/02-machine-learning-fundamentals/#metricas) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/the-ai-learning-hub/02-machine-learning-fundamentals/blob/main/01_supervised_learning/notebooks/02_CRISP-DM_Titanic_Survival.ipynb) | 45 min |
-| 03 | [Aprendizagem não supervisionada](02_unsupervised_learning/notebooks/03_Unsupervised_Learning.ipynb) | Que estrutura existe sem labels? | [#nao-supervisionada](https://the-ai-learning-hub.github.io/02-machine-learning-fundamentals/#nao-supervisionada) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/the-ai-learning-hub/02-machine-learning-fundamentals/blob/main/02_unsupervised_learning/notebooks/03_Unsupervised_Learning.ipynb) | 25 min |
-| 04 | [Redes neuronais de raiz](03_neural_networks/notebooks/04_Neural_Networks_From_Scratch.ipynb) | O que acontece dentro da caixa-preta? | [#redes-neuronais](https://the-ai-learning-hub.github.io/02-machine-learning-fundamentals/#redes-neuronais) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/the-ai-learning-hub/02-machine-learning-fundamentals/blob/main/03_neural_networks/notebooks/04_Neural_Networks_From_Scratch.ipynb) | 30 min |
-| 05 | [Projeto de reinforcement learning](04_reinforcement_learning/notebooks/05_Reinforcement_Learning_Project.ipynb) | Como aprende um agente por tentativa e erro? | [#rl](https://the-ai-learning-hub.github.io/02-machine-learning-fundamentals/#rl) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/the-ai-learning-hub/02-machine-learning-fundamentals/blob/main/04_reinforcement_learning/notebooks/05_Reinforcement_Learning_Project.ipynb) | 30 min |
+| 01 | [House prices](01_supervised_learning/01_House_Prices_Regression.ipynb) | How much is this house worth? Which model predicts it best? | [#supervisionada](https://the-ai-learning-hub.github.io/02-machine-learning-fundamentals/#supervisionada) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/the-ai-learning-hub/02-machine-learning-fundamentals/blob/main/01_supervised_learning/01_House_Prices_Regression.ipynb) | 50 min |
+| 02 | [Titanic survivors](01_supervised_learning/02_Titanic_Classification.ipynb) | Who survived? Which model and which metric are best? | [#metricas](https://the-ai-learning-hub.github.io/02-machine-learning-fundamentals/#metricas) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/the-ai-learning-hub/02-machine-learning-fundamentals/blob/main/01_supervised_learning/02_Titanic_Classification.ipynb) | 50 min |
+| 03 | [Penguins without labels](02_unsupervised_learning/03_Penguins_Clustering.ipynb) | Are there hidden groups in the penguin measurements? | [#nao-supervisionada](https://the-ai-learning-hub.github.io/02-machine-learning-fundamentals/#nao-supervisionada) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/the-ai-learning-hub/02-machine-learning-fundamentals/blob/main/02_unsupervised_learning/03_Penguins_Clustering.ipynb) | 45 min |
+| 04 | [Gridworld and imitation](03_reinforcement_learning/04_Gridworld_Imitation.ipynb) | Learn from rewards or by copying a teacher? | [#rl](https://the-ai-learning-hub.github.io/02-machine-learning-fundamentals/#rl) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/the-ai-learning-hub/02-machine-learning-fundamentals/blob/main/03_reinforcement_learning/04_Gridworld_Imitation.ipynb) | 40 min |
+| 05 | [The dino game](03_reinforcement_learning/05_Dino_Game.ipynb) | How does a dinosaur learn to jump over cacti? | [#rl](https://the-ai-learning-hub.github.io/02-machine-learning-fundamentals/#rl) | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/the-ai-learning-hub/02-machine-learning-fundamentals/blob/main/03_reinforcement_learning/05_Dino_Game.ipynb) | 40 min |
 
-### Plano da aula (≈ 6 h, duas sessões de 3 h)
+### Lesson plan (≈ 7 h 30, two sessions of 3 h 45)
 
-| Sessão | Bloco | Slides | Prática |
+| Session | Block | Slides | Practice |
 |---|---|---|---|
-| 1 | Abertura: o que é ML, história, as 3 famílias | 15 min | — |
-| 1 | CRISP-DM: as seis fases e o ciclo | 10 min | — |
-| 1 | Preparação de dados: tipos, valores em falta e imputação, *outliers*, *encoding*, escala, validação, *leakage* | 30 min | — |
-| 1 | Aprendizagem supervisionada: os dados, métricas de regressão e classificação, *threshold* | 25 min | Notebook 01 · 45 min |
-| 1 | Modelos supervisionados: linear, Ridge, logística, árvores, *ensembles*, desequilíbrio, viés-variância | 25 min | Notebook 02 · 45 min |
-| 2 | Não supervisionada: K-Means, DBSCAN, PCA | 20 min | Notebook 03 · 25 min |
-| 2 | Redes neuronais: neurónio, XOR, *backprop*, PyTorch · CPU vs GPU | 40 min | Notebook 04 · 30 min |
-| 2 | Reinforcement learning: MDP, Q-learning, *reward hacking* | 25 min | Notebook 05 · 30 min |
-| 2 | Escolher o modelo, produção, ética e fecho | 35 min | — |
+| 1 | Opening: what ML is, structured vs unstructured data, timeline, map of ML | 15 min | — |
+| 1 | CRISP-DM: where it came from, one phase per slide (the gym example) and the cycle | 15 min | — |
+| 1 | Data preparation: types, visualisation, correlations, missing values and imputation, *outliers*, *encoding*, scaling, *feature engineering*, splitting, *leakage*, cross-validation | 40 min | — |
+| 1 | Supervised learning: table with a *target*, regression vs classification, MAE/MSE/RMSE/MAPE/R², precision/recall/F1, ROC and PR, *underfitting* vs *overfitting* | 32 min | Notebook 01 · 50 min |
+| 1 | Supervised models: linear, Ridge/Lasso, logistic, kNN, Naive Bayes, SVM, trees (Gini, *information gain*), Random Forest, Gradient Boosting, XGBoost, imbalance, hyperparameters | 35 min | Notebook 02 · 50 min |
+| 2 | Unsupervised: distances, K-Means, elbow, hierarchical and dendrogram, DBSCAN, silhouette/Davies-Bouldin/Calinski-Harabasz, PCA and rotations | 35 min | Notebook 03 · 45 min |
+| 2 | Reinforcement learning: where it is used, the six pieces, the goal (the highest total), explore vs exploit, three ways to learn, Q-learning step by step (notebook → surprise → formula), *reward hacking* with real cases, *imitation learning* and neuroevolution | 40 min | Notebooks 04 and 05 · 40 + 40 min |
+| 2 | Ethics: real cases (bias, privacy, manipulation), GDPR and the AI Act · wrap-up and next lessons | 15 min | — |
 
-## O que vais saber fazer
+> 💡 To shorten the lesson, notebook 05 (dino) can be left as homework (saves 40 min).
 
-- Organizar um projeto de ML com as seis fases do **CRISP-DM**, fazendo as perguntas certas em cada uma.
-- Preparar dados sem **fugas de informação** (*data leakage*): `Pipeline`, `ColumnTransformer`, divisão treino/teste e validação cruzada.
-- Treinar e comparar modelos de **regressão** e **classificação** contra um *baseline*, e escolher a **métrica** e o **threshold** certos para a decisão.
-- Encontrar estrutura em dados sem labels com **K-Means**, **DBSCAN** e **PCA**, e saber avaliar o resultado.
-- Explicar como uma **rede neuronal** aprende (*forward*, *loss*, gradiente, *backprop*), escrevê-la em NumPy e em PyTorch e medir quando uma **GPU** compensa.
-- Treinar um agente de **Q-learning** num gridworld, avaliá-lo corretamente e reconhecer *reward hacking*.
-- Pensar em produção (*drift*, monitorização, reprodutibilidade) e nos limites éticos de um modelo.
+**Next lessons:** neural networks (from the perceptron to deep learning, with PyTorch and GPU) → text mining → computer vision. This lesson sticks to classical machine learning, with tabular data.
 
-## Como começar
+## What you will be able to do
 
-Precisas do que instalaste na [Lição 00](https://github.com/the-ai-learning-hub/00-environment-setup): **uv**, **VS Code** (com as extensões Python e Jupyter) e **Git**.
+- Organise an ML project with the six phases of **CRISP-DM**, asking the right questions in each one.
+- Prepare data without **data leakage**: `Pipeline`, `ColumnTransformer`, train/test split and cross-validation.
+- Train and compare a dozen **regression** and **classification** models (from linear regression to XGBoost), read every **metric** and choose the best model for the decision at hand.
+- Find structure in unlabelled data with **K-Means**, **hierarchical clustering**, **DBSCAN** and **PCA**, and know how to evaluate the result.
+- Train a **Q-learning** agent in a gridworld and in a dino game, recognise *reward hacking* and compare it with **imitation learning** (the class plays and the model copies) and with **neuroevolution**.
+- Discuss real cases of bias and privacy and the ethical limits of a model.
+
+## Getting started
+
+You need what you installed in [Lesson 00](https://github.com/the-ai-learning-hub/00-environment-setup): **uv**, **VS Code** (with the Python and Jupyter extensions) and **Git**.
 
 ```bash
 git clone https://github.com/the-ai-learning-hub/02-machine-learning-fundamentals.git
@@ -64,87 +66,79 @@ uv sync
 code .
 ```
 
-`uv sync` instala o Python 3.12 e todas as bibliotecas desta lição (numpy, pandas, scikit-learn, matplotlib, seaborn, PyTorch…) num `.venv` local, com as versões exatas de `uv.lock`.
+`uv sync` installs Python 3.12 and every library this lesson needs (numpy, pandas, scikit-learn, XGBoost, matplotlib, seaborn, ipywidgets…) into a local `.venv`, with the exact versions from `uv.lock`.
 
-No VS Code, abre um notebook, clica em **Select Kernel** → **Python Environments** → **.venv** e corre as células por ordem com `Shift` + `Enter`.
+In VS Code, open a notebook, click **Select Kernel** → **Python Environments** → **.venv** and run the cells in order with `Shift` + `Enter`.
 
-> **Sem instalar nada?** Cada notebook tem um botão **Abrir no Colab**. A primeira célula clona este repositório no Colab, por isso os dados e o código partilhado (`src/`) ficam disponíveis automaticamente.
+> **Don't want to install anything?** Every notebook has an **Open in Colab** button. The first cell clones this repository into Colab, so the data and the shared code (`src/`) are available automatically.
 
-> **GPU (opcional):** só a Parte 3 do notebook 04 tira partido de uma GPU. Sem GPU, o notebook corre na CPU e explica o que mudaria. No Colab: *Runtime → Change runtime type → GPU*. Localmente, o `uv sync` instala o PyTorch para CPU (download pequeno). Para usar uma GPU NVIDIA, depois do `uv sync` corre:
->
-> ```bash
-> uv pip install torch --index-url https://download.pytorch.org/whl/cu128
-> ```
->
-> (escolhe a versão CUDA certa em [pytorch.org/get-started](https://pytorch.org/get-started/locally/)). Atenção: um `uv sync` posterior volta a pôr a versão CPU.
+Each notebook runs from start to finish in about a minute or less on a laptop (timings in the [verification section](#verification)).
 
-Cada notebook corre do início ao fim em menos de um minuto num portátil (tempos na [secção de verificação](#verificação)).
-
-## Organização do repositório
+## Repository layout
 
 ```
 02-machine-learning-fundamentals/
 ├── index.html                    ← slides (GitHub Pages)
 ├── README.md · LICENSE · .gitignore · .nojekyll
-├── pyproject.toml · uv.lock      ← dependências (uv) de todos os notebooks
+├── pyproject.toml · uv.lock      ← dependencies (uv) for every notebook
 ├── data/
-│   └── DATA_DICTIONARY.md        ← fontes, licenças e variáveis
-├── src/                          ← código partilhado pelos notebooks
-│   ├── paths.py · data.py        ← encontrar a raiz e carregar os dados
-│   ├── preprocessing.py          ← features e pipelines (sem leakage)
-│   ├── metrics.py                ← matriz de confusão e threshold por custo
-│   ├── plotting.py               ← estilo dos gráficos (paleta Okabe–Ito)
-│   ├── nn_numpy.py               ← rede neuronal em NumPy + gradient check
-│   ├── benchmark.py              ← benchmark CPU vs GPU (PyTorch)
-│   ├── rl_utils.py               ← gridworld e Q-learning
-│   └── tests/                    ← testes mínimos (pytest)
-├── 01_supervised_learning/       ← notebooks 01 (casas) e 02 (Titanic)
-├── 02_unsupervised_learning/     ← notebook 03
-├── 03_neural_networks/           ← notebook 04
-└── 04_reinforcement_learning/    ← notebook 05
+│   └── DATA_DICTIONARY.md        ← sources, licences and variables (the CSVs come from the data-v1 Release)
+├── src/                          ← code shared by the notebooks
+│   ├── paths.py · data.py        ← find the project root and load the data
+│   ├── style.py                  ← chart style and palette
+│   ├── sup_regression.py         ← notebook 01 (features, charts, controls)
+│   ├── sup_classification.py     ← notebook 02
+│   ├── unsupervised.py           ← notebook 03
+│   ├── gridworld.py              ← notebook 04 (world, drawings, playing with buttons)
+│   ├── dino.py                   ← notebook 05 (the game and the animations)
+│   └── tests/                    ← minimal tests (pytest)
+├── 01_supervised_learning/       ← notebooks 01 (houses) and 02 (Titanic)
+├── 02_unsupervised_learning/     ← notebook 03 (penguins)
+└── 03_reinforcement_learning/    ← notebooks 04 (gridworld) and 05 (dino)
 ```
 
-Cada pasta temática tem um `README.md` com objetivos, pré-requisitos, tempo e link para o Colab.
+Each topic folder has a `README.md` with goals, prerequisites, time and a Colab link.
 
-## Como funcionam os notebooks
+## How the notebooks work
 
-Todos seguem a mesma estrutura, guiada pelo **CRISP-DM**:
+They were designed for **non-technical learners** and to be run live in class:
 
-1. **🎯 Objetivos**, duração, pré-requisitos e **📑 índice**.
-2. Uma secção por fase do CRISP-DM: explicação curta → código que corre → **💬 Discussão**. As discussões são perguntas abertas para parar e pensar em grupo; a **resposta-guia** para o instrutor está escondida num bloco que se abre com um clique.
-3. **✏️ Exercícios** de ⭐ a ⭐⭐⭐ com **💡 Ver solução**.
-4. **📌 Resumo**, **📚 Para saber mais** e links para o notebook anterior e o seguinte.
+1. **🎯 Goals**, duration and **📑 contents**; one cell sets up the environment (local or Colab) and downloads the data.
+2. Each step has a short explanation **before** the code and a reading of the result **after** it («What we see»). The supervised notebooks follow the **CRISP-DM** phases.
+3. **🎛️ Interactive controls** (sliders, buttons, menus) for the class to play with: *threshold*, price and survival simulators, K-Means k, dendrogram cut, playing the gridworld with buttons, changing the dino's reward…
+4. **💬 Discussions** to stop and think as a group and **🧪 Try it** exercises with hidden solutions.
+5. **📌 Summary**, **📚 Further reading** and links to the previous and next notebook.
 
-## Verificação
+The notebooks are saved **with their outputs**, so they can also be read on GitHub (the interactive controls and animations only work when running in Jupyter, VS Code or Colab).
 
-Execução completa de cada notebook num ambiente limpo criado com `uv sync` (Windows 11, Python 3.12, AMD Ryzen 7 7735HS, só CPU):
+## Verification
 
-| Notebook | Tempo |
+Full run of each notebook after `uv sync` (Windows 11, Python 3.12, Intel i7-13700KF):
+
+| Notebook | Time |
 |---|---|
-| 01 · Casas | 16 s |
-| 02 · Titanic (inclui o download do `titanic3`) | 15 s |
-| 03 · Não supervisionada | 10 s |
-| 04 · Redes neuronais (CPU; com GPU a Parte 3 compara os dois) | 42 s |
-| 05 · Reinforcement learning | 11 s |
-
+| 01 · Houses | 47 s |
+| 02 · Titanic | 32 s |
+| 03 · Penguins | 10 s |
+| 04 · Gridworld and imitation | 10 s |
+| 05 · Dino | 56 s |
 
 ```bash
-uv run pytest -q                       # testes do código partilhado (src/tests)
-uv run python -m http.server 8000      # servir os slides em http://localhost:8000
+uv run pytest -q                       # tests for the shared code (src/tests)
+uv run python -m http.server 8000      # serve the slides at http://localhost:8000
 ```
 
-## Dados
+## Data
 
-Ver [`data/DATA_DICTIONARY.md`](data/DATA_DICTIONARY.md). Os dados **não estão no repositório**: o código descarrega-os das **fontes oficiais** sempre que um notebook corre — as casas de Windsor (1987) do arquivo do *Journal of Applied Econometrics* (Anglin & Gençay, 1996) e o Titanic (`titanic3`) da Vanderbilt University (Harrell & Cason) — diretamente para a memória: nenhum ficheiro de dados fica no projeto.
+See [`data/DATA_DICTIONARY.md`](data/DATA_DICTIONARY.md). The CSV files (houses, Titanic and penguins) are **not in git**: they are in the [`data-v1` Release](https://github.com/the-ai-learning-hub/02-machine-learning-fundamentals/releases/tag/data-v1) and each notebook downloads them into `data/` the first time it runs. Reinforcement learning uses environments generated in the code itself.
 
-## Para saber mais
+## Further reading
 
 - Chapman, P. et al. (2000). *CRISP-DM 1.0: Step-by-step data mining guide*.
 - [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html) · [Common pitfalls](https://scikit-learn.org/stable/common_pitfalls.html) · [Choosing the right estimator](https://scikit-learn.org/stable/machine_learning_map.html)
-- Sutton, R. S. & Barto, A. G. (2018). [*Reinforcement Learning: An Introduction*](http://incompleteideas.net/book/the-book-2nd.html), 2.ª ed.
-- Goodfellow, I., Bengio, Y. & Courville, A. (2016). [*Deep Learning*](https://www.deeplearningbook.org).
-- [PyTorch — Learn the Basics](https://docs.pytorch.org/tutorials/beginner/basics/intro.html)
+- Sutton, R. S. & Barto, A. G. (2018). [*Reinforcement Learning: An Introduction*](http://incompleteideas.net/book/the-book-2nd.html), 2nd ed.
+- James, G., Witten, D., Hastie, T. & Tibshirani, R. (2023). [*An Introduction to Statistical Learning*](https://www.statlearning.com/) (free).
 
 ---
 
-**The AI Learning Hub** · Lição 02 — Machine Learning: fundamentos · Diogo Freitas & João Francisco Botas · [Licença MIT](LICENSE). Os dados pertencem às respetivas fontes (ver o dicionário de dados).
+**The AI Learning Hub** · Lesson 02 — Machine Learning: fundamentals · Diogo Freitas & João Francisco Botas · [MIT License](LICENSE). The data belong to their respective sources (see the data dictionary).

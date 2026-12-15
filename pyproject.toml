@@ -1,7 +1,7 @@
 [project]
 name = "machine-learning-fundamentals"
 version = "0.1.0"
-description = "Lesson 02 of The AI Learning Hub: Machine Learning fundamentals (CRISP-DM, supervised, unsupervised, neural networks, reinforcement learning)."
+description = "Lesson 02 of The AI Learning Hub: Machine Learning fundamentals (CRISP-DM, supervised, unsupervised and reinforcement learning)."
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "ipykernel>=6.29",
@@ -11,8 +11,9 @@ dependencies = [
     "numpy>=2.0",
     "pandas>=2.2",
     "scikit-learn>=1.5",
+    "scipy>=1.18.1",
     "seaborn>=0.13",
-    "torch>=2.3",
+    "xgboost>=3.4.1",
 ]
 
 [dependency-groups]
@@ -21,15 +22,6 @@ dev = [
     "nbformat>=5.10",
     "pytest>=8.0",
 ]
-
-# PyTorch CPU by default (small download on every OS). For an NVIDIA GPU see README → "GPU (opcional)".
-[tool.uv.sources]
-torch = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
-
-[[tool.uv.index]]
-name = "pytorch-cpu"
-url = "https://download.pytorch.org/whl/cpu"
-explicit = true
 
 [tool.pytest.ini_options]
 testpaths = ["src/tests"]

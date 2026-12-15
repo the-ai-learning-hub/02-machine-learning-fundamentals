@@ -1,28 +1,27 @@
-# 01 · Aprendizagem supervisionada com CRISP-DM
+# 01 · Supervised learning with CRISP-DM
 
-Dois projetos completos, do problema de negócio ao modelo pronto a usar: um de **regressão** (prever um número) e um de **classificação** (prever uma categoria). 🏠 [Lição 02](../README.md) · 📖 [Slides](https://the-ai-learning-hub.github.io/02-machine-learning-fundamentals/#supervisionada)
+Two complete projects, from the business problem to choosing the best model: one on **regression** (predicting a number) and one on **classification** (predicting a category). 🏠 [Lesson 02](../README.md) · 📖 [Slides](https://the-ai-learning-hub.github.io/02-machine-learning-fundamentals/#supervisionada)
 
-| Notebook | Pergunta | Tempo | Abrir |
+| Notebook | Question | Time | Open |
 |---|---|---|---|
-| [01 · CRISP-DM: preços de casas](notebooks/01_CRISP-DM_House_Prices.ipynb) | Que fatores mais pesam no preço de uma casa? | 45 min | [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/the-ai-learning-hub/02-machine-learning-fundamentals/blob/main/01_supervised_learning/notebooks/01_CRISP-DM_House_Prices.ipynb) |
-| [02 · CRISP-DM: sobreviventes do Titanic](notebooks/02_CRISP-DM_Titanic_Survival.ipynb) | Que tipo de pessoa sobrevive? | 45 min | [![Abrir no Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/the-ai-learning-hub/02-machine-learning-fundamentals/blob/main/01_supervised_learning/notebooks/02_CRISP-DM_Titanic_Survival.ipynb) |
+| [01 · House prices](01_House_Prices_Regression.ipynb) | How much is this house worth? Which model predicts it best? | 50 min | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/the-ai-learning-hub/02-machine-learning-fundamentals/blob/main/01_supervised_learning/01_House_Prices_Regression.ipynb) |
+| [02 · Titanic survivors](02_Titanic_Classification.ipynb) | Who survived? Which model and which metric are best? | 50 min | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/the-ai-learning-hub/02-machine-learning-fundamentals/blob/main/01_supervised_learning/02_Titanic_Classification.ipynb) |
 
-**Ordem:** 01 → 02 (o 02 assume a ideia de *pipeline* e de *baseline* do 01).
+## 🎯 Goals
 
-## 🎯 Objetivos
+- Go through the **CRISP-DM phases** on a real case, with a discussion question in each phase.
+- Explore the data, **create new variables** (log of the area, no. of extras, rooms; title from the name, family size, has a cabin…) and measure which ones actually help.
+- Split train/test **before** anything else and prepare the data with `Pipeline` + `ColumnTransformer` (no *data leakage*).
+- Compare ~10 models with cross-validation: *baseline*, linear, Ridge, Lasso, logistic, kNN, Naive Bayes, SVM, tree, Random Forest, Gradient Boosting and XGBoost.
+- See **each model's metrics** (MAE, MSE, RMSE, MAPE, R²; confusion matrix, *accuracy*, *precision*, *recall*, specificity, F1, ROC-AUC and AP). In the evaluation phase, **compare them all in a bar chart** using the formulas from the slides, and choose the ***threshold***.
+- **Select the best model** with sound criteria, tune it, evaluate it once on the test set and save it with `joblib`.
 
-- Percorrer as **seis fases do CRISP-DM** num caso real, com uma pergunta de discussão em cada fase.
-- Explorar dados: distribuições, correlações, valores em falta, *outliers* e interações.
-- Construir *pipelines* com `ColumnTransformer` + `Pipeline`, dividir treino/teste **antes** de qualquer `fit` e usar validação cruzada.
-- Comparar modelos com um ***baseline***: regressão linear/Ridge, regressão logística, *random forest*, *gradient boosting*.
-- Avaliar com as métricas certas: MAE, RMSE, R² e resíduos; *accuracy*, *precision*, *recall*, F1, ROC-AUC, PR-AUC e matriz de confusão.
-- Escolher o ***threshold*** pelo custo dos erros e reconhecer ***data leakage*** (`boat` no Titanic).
-- Guardar o modelo com `joblib` e discutir limites, *drift* e ética.
+🎛️ **Interactive:** price simulator, tree-depth slider, model picker, *threshold* slider and «what if it were you?» on the Titanic.
 
-## 📋 Pré-requisitos
+## 📋 Prerequisites
 
-pandas e gráficos ([Lição 01](https://github.com/the-ai-learning-hub/01-python-as-ai-first-steps)) e os slides das secções CRISP-DM, Dados, Supervisionada e Métricas.
+pandas and charts ([Lesson 01](https://github.com/the-ai-learning-hub/01-python-as-ai-first-steps)), plus the slides for the CRISP-DM, Data, Supervised and Metrics sections.
 
-## Dados
+## Data
 
-[Casas de Windsor, 1987](../data/DATA_DICTIONARY.md#1-preços-de-casas-em-windsor-canadá) (arquivo oficial do *Journal of Applied Econometrics*) e [Titanic `titanic3`](../data/DATA_DICTIONARY.md#2-titanic-titanic3) (Vanderbilt University). O código descarrega ambos diretamente das fontes oficiais (nenhum ficheiro de dados fica no projeto).
+[House prices](../data/DATA_DICTIONARY.md#1-house-prices-housingcsv) (Kaggle, 545 houses) and [Titanic](../data/DATA_DICTIONARY.md#2-titanic-titaniccsv) (Kaggle, 891 passengers). Downloaded from the `data-v1` Release on the first run.
